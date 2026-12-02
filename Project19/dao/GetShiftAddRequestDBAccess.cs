@@ -18,15 +18,15 @@ namespace Project19.dao
             SqlConnection con = CreateConnection();
             string sql = "SELECT R.RequestShiftID R.ShiftDate, R.StartTime, R.EndTime, S.StaffID, S.FullName, S.EmpoymentDate" +
                 "From Request AS R JOIN Staff AS S ON R.StaffID = S.StaffID WHERE Status = N'シフト追加'";
-            if (staffId != null)
+            if (!string.IsNullOrEmpty(staffId))
             {
                 sql += " AND S.StaffId = @staffId";
             }
-            if (staffName != null)
+            if (!string.IsNullOrEmpty(staffName))
             {
                 sql += " AND S.FullName = N@staffName";
             }
-            if (date != null)
+            if (!string.IsNullOrEmpty(date))
             {
                 sql += " AND R.ShiftDate = @date";
             }

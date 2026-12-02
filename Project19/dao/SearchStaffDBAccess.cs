@@ -22,12 +22,12 @@ namespace Project19.dao
 
             {
                 Debug.WriteLine("接続成功");
-                if (userName != null)
+                if (!string.IsNullOrEmpty(userName))
                 {
                     sql += " WHERE UserName = @useName";
                     flag = false;
                 }
-                if (fullName != null)
+                if (!string.IsNullOrEmpty(fullName))
                 {
                     if (flag)
                     {
@@ -39,7 +39,7 @@ namespace Project19.dao
                         sql += " AND FullName = N@fullName";
                     }
                 }
-                if (email != null)
+                if (!string.IsNullOrEmpty(email))
                 {
                     if(flag)
                     {
@@ -51,7 +51,7 @@ namespace Project19.dao
                         sql += " AND Email = @email";
                     }
                 }
-                if (phoneNumber != null)
+                if (!string.IsNullOrEmpty(phoneNumber))
                 {
                     if (flag)
                     {

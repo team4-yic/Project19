@@ -19,12 +19,12 @@ namespace Project19.dao
             string sql = "SELECT Staff.StaffID , Staff.FullName , Shifts.ShiftDate , Attendance.CheckInTime , Attendance.CheckOutTime FROM Attendance " +
                 "JOIN Staff ON Attendance.StaffID = Staff.StaffID JOIN Shifts ON Attendance.ShiftID = Shifts.ShiftID";
 
-            if (id != null)
+            if (!string.IsNullOrEmpty(id))
             {
                  sql += " WHERE Attendance.StaffID = @staffId";
                 
             }
-            if (date != null)
+            if (!string.IsNullOrEmpty(date))
             {
                 if (sql.Contains("WHERE"))
                 {
@@ -39,14 +39,8 @@ namespace Project19.dao
 
             using (SqlCommand command = new SqlCommand(sql, con))
             {
-                if (id != null)
-                {
-                    command.Parameters.AddWithValue("@staffId", id);
-                }
-                if (date != null)
-                {
-                    command.Parameters.AddWithValue("@shiftDate", date);
-                }
+                command.Parameters.AddWithValue("@staffId", id);
+                command.Parameters.AddWithValue("@shiftDate", date);
 
                 try
                 {
